@@ -12,9 +12,15 @@ const gameboard = (() => {
         }
     }
 
+    const resetBoard = () => {
+        for (let i = 0; i < board.length; i++) {
+            board[i] = "";
+        }
+    }
+
     const getBoard = () => {
         return board;
     }
     
-    return { getBoard, markSpace };
+    return { getBoard, markSpace, resetBoard };
 })();
