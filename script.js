@@ -24,3 +24,7 @@ const gameboard = (() => {
     
     return { getBoard, markSpace, resetBoard };
 })();
+
+function createPlayer(name, marker) {
+    return { name, marker };
+}
