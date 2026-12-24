@@ -28,3 +28,23 @@ const gameboard = (() => {
 function createPlayer(name, marker) {
     return { name, marker };
 }
+
+const gameController = (() => {
+    const playerOne = createPlayer("John", "X");
+    const playerTwo = createPlayer("Jane", "O");
+
+    let playerTurn = playerOne;
+
+    const makeMove = (index) => {
+        const move = gameboard.markSpace(playerTurn.marker, index);
+        if (move === true) {
+            if (playerTurn === playerOne) {
+                playerTurn = playerTwo;
+            } else {
+                playerTurn = playerOne;
+            }
+        }
+    }
+
+    return { makeMove }
+})();
