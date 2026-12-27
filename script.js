@@ -38,6 +38,10 @@ const gameController = (() => {
     const makeMove = (index) => {
         const move = gameboard.markSpace(playerTurn.marker, index);
         if (move === true) {
+            if (checkWinner(playerTurn.marker) === true) {
+                return true;
+            }
+            
             if (playerTurn === playerOne) {
                 playerTurn = playerTwo;
             } else {
