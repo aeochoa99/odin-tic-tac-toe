@@ -38,6 +38,10 @@ const gameController = (() => {
     let playerTurn = playerOne;
 
     const makeMove = (index) => {
+        if (winner !== "") {
+            return "The game has ended. Start a new game.";
+        }
+
         const move = gameboard.markSpace(playerTurn.marker, index);
         if (move === true) {
             if (checkWinner(playerTurn.marker) === true) {
@@ -78,5 +82,11 @@ const gameController = (() => {
         return false;
     }
 
-    return { makeMove, checkWinner };
+    const newGame = () => {
+        winner = "";
+        gameboard.resetBoard();
+        playerTurn = playerOne;
+    }
+
+    return { makeMove, checkWinner, newGame };
 })();
