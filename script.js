@@ -30,6 +30,8 @@ function createPlayer(name, marker) {
 }
 
 const gameController = (() => {
+    let winner = "";
+
     const playerOne = createPlayer("John", "X");
     const playerTwo = createPlayer("Jane", "O");
 
@@ -39,7 +41,8 @@ const gameController = (() => {
         const move = gameboard.markSpace(playerTurn.marker, index);
         if (move === true) {
             if (checkWinner(playerTurn.marker) === true) {
-                return true;
+                winner = playerTurn;
+                return `${winner.marker} wins. Congrats ${winner.name}!`;
             }
             
             if (playerTurn === playerOne) {
@@ -47,6 +50,10 @@ const gameController = (() => {
             } else {
                 playerTurn = playerOne;
             }
+            
+            return `${playerTurn.name}'s turn`;
+        } else {
+            return "Space is unavailable, choose an empty space.";
         }
     }
 
