@@ -5,3 +5,26 @@
 * {
     margin: 0;
 }
+
+:root {
+    --space-background: #FFF4CC;
+    --space-border: 3px solid #ffcd18;
+}
+
+.board-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 10px;
+    width: 50%;
+    padding: 15px;
+}
+
+.space {
+    font-size: 2rem;
+    text-align: center;
+    padding: 70px 0 70px 0;
+    background-color: var(--space-background);
+    border: var(--space-border);
+    border-radius: 10px;
+}
