@@ -47,6 +47,9 @@ const gameController = (() => {
             if (checkWinner(playerTurn.marker) === true) {
                 winner = playerTurn;
                 return `${winner.marker} wins. Congrats ${winner.name}!`;
+            } else if (checkTie() === true) {
+                winner = "Tie";
+                return "It's a tie!";
             }
             
             if (playerTurn === playerOne) {
@@ -82,11 +85,23 @@ const gameController = (() => {
         return false;
     }
 
+    const checkTie = () => {
+        const board = gameboard.getBoard();
+
+        for (let i = 0; i < board.length; i++) {
+            if (board[i] === "") {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     const newGame = () => {
         winner = "";
         gameboard.resetBoard();
         playerTurn = playerOne;
     }
 
-    return { makeMove, checkWinner, newGame };
+    return { makeMove, checkWinner, checkTie, newGame };
 })();
