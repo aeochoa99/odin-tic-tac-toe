@@ -9,13 +9,21 @@
 <body>
     <div class="main">
         <h1>Tic Tac Toe</h1>
+
         <form>
-            <label for="player-one">Player One (X)</label>
-            <input type="text" name="player-one" id="player-one">
-            <label for="player-two">Player Two (O)</label>
-            <input type="text" name="player-two" id="player-two">
+            <div class="field">
+                <label for="player-one">Player One (X)</label>
+                <input type="text" name="player-one" id="player-one">
+            </div>
+
+            <div class="field">
+                <label for="player-two">Player Two (O)</label>
+                <input type="text" name="player-two" id="player-two">
+            </div>
+            
             <button type="submit">Start game</button>
         </form>
+
         <div class="board-container">
             <div class="space">X</div>
             <div class="space">O</div>
