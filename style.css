@@ -11,6 +11,10 @@
     --space-border: 3px solid #ffcd18;
 }
 
+body {
+    background-color: var(--space-background);
+}
+
 .board-container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
