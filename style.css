@@ -7,21 +7,60 @@
 }
 
 :root {
+    --board-background: #FFFFFF;
     --space-background: #FFF4CC;
     --space-border: 3px solid #ffcd18;
 }
 
 body {
     background-color: var(--space-background);
+    min-height: 100vh;
+    display: flex;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fields {
+    display: flex;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    text-align: center;
+}
+
+form > button {
+    align-self: center;
 }
 
 .board-container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
-    gap: 10px;
+    gap: 15px;
     width: 30%;
-    padding: 15px;
+    padding: 30px;
+    border-radius: 15px;
+    background-color: var(--board-background);
 }
 
 .space {
