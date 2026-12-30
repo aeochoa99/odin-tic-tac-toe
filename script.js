@@ -32,8 +32,8 @@ function createPlayer(name, marker) {
 const gameController = (() => {
     let winner = "";
 
-    const playerOne = createPlayer("John", "X");
-    const playerTwo = createPlayer("Jane", "O");
+    let playerOne;
+    let playerTwo;
 
     let playerTurn = playerOne;
 
@@ -97,11 +97,25 @@ const gameController = (() => {
         return true;
     }
 
-    const newGame = () => {
+    const newGame = (playerOneName, playerTwoName) => {
         winner = "";
         gameboard.resetBoard();
+        playerOne = createPlayer(playerOneName, "X");
+        playerTwo = createPlayer(playerTwoName, "O");
         playerTurn = playerOne;
     }
 
     return { makeMove, checkWinner, checkTie, newGame };
+})();
+
+const displayController = (() => {
+    const playerOneInput = document.querySelector("#player-one");
+    const playerTwoInput = document.querySelector("#player-two");
+    const startButton = document.querySelector("#start");
+
+    startButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        gameController.newGame(playerOneInput.value, playerTwoInput.value);
+    });
+
 })();
